@@ -1,19 +1,25 @@
+import java.util.Arrays;
 
-import java.util.*;
+class LeftRotation {
 
-class LeftRotation{
-    public static void main(String[] args){
-        Scanner sc=new Scanner(System.in);
-        int k=sc.nextInt();
-        int arr[]={12,23,31,24,56};
-        for(int j=1;j<=k;j++){
-            int temp=arr[0];
-        for(int i=0;i<arr.length-1;i++){
-            arr[i]=arr[i+1];
-        }
-        arr[arr.length-1]=temp;
-        }
-        
+    public static void main(String[] args) {
+      int arr []={10,20,30,40,50};// 40,50,10,20,30
+      int k=3;
+      int temp[]= new int[k];
+      for(int i=0;i< temp.length;i++){
+          temp[i]=arr[i];
+
+      }
+      for(int i=k;i< arr.length;i++){
+          int j=i-k;
+          arr[i-k]=arr[i];
+      }
+      for(int i=0;i< temp.length;i++){
+          arr[arr.length-k+i]=temp[i];
+      }
         System.out.println(Arrays.toString(arr));
+        System.out.println(Arrays.toString(temp));
+
+
     }
 }
